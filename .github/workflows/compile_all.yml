@@ -13,6 +13,14 @@ on:
           - "prerelease"
           - "all"
         default: "build-only"
+      buildTarget:
+        description: "Select the board to build"
+        required: true
+        type: choice
+        options:
+          - "all"
+          - "c3_supermini_tft"
+        default: "all"
       releaseVersion:
         description: "Release tag (e.g. v1.7.2). Leave empty to auto-generate"
         required: false
@@ -31,6 +39,7 @@ permissions:
 jobs:
   build:
     name: Build for ${{ matrix.target.name }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.buildTarget == 'all' || matrix.target.name == inputs.buildTarget }}
     runs-on: ubuntu-latest
 
     strategy:
