@@ -1,6 +1,6 @@
 name: Compile Ghost ESP
 
-on:
+on: 
   pull_request:
   workflow_dispatch:
     inputs:
